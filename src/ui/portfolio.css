@@ -1,0 +1,426 @@
+.portfolio-page,
+.resume-print {
+  position: relative;
+  min-height: 100dvh;
+  overflow: visible;
+  background: #111522;
+  color: #f5ebdb;
+}
+.portfolio-mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px clamp(16px, 5vw, 72px);
+  border-bottom: 1px solid #ffffff20;
+}
+.portfolio-page a,
+.page a,
+.menu a {
+  color: #ffd295;
+  text-underline-offset: 4px;
+}
+.portfolio-layout {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 760px);
+  gap: clamp(24px, 6vw, 92px);
+  justify-content: center;
+  padding: clamp(24px, 5vw, 72px);
+}
+.portfolio-layout nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  position: sticky;
+  top: 16px;
+  align-self: start;
+}
+.portfolio-layout nav a,
+.portfolio-mast a {
+  padding: 11px 8px;
+  text-decoration: none;
+}
+.portfolio-layout nav a[aria-current] {
+  border-left: 2px solid #efb672;
+  background: #ffc38213;
+}
+.portfolio-reading h1,
+.resume-print h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(46px, 8vw, 96px);
+  line-height: 1;
+  margin: 12px 0 24px;
+}
+.portfolio-reading:focus,
+.project-detail h3:focus,
+.project-directory h3:focus {
+  outline: none;
+}
+.portfolio-reading p,
+.page p {
+  line-height: 1.68;
+}
+.portfolio-reading p + p {
+  margin-top: 18px;
+}
+.eyebrow {
+  color: #eac28f;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.contents-list {
+  display: grid;
+  gap: 4px;
+  margin: 16px 0;
+}
+.contents-list button,
+.project-directory button {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #ffffff25;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  min-height: 52px;
+  padding: 9px 4px;
+  justify-content: flex-start;
+}
+.contents-list button:hover,
+.project-directory button:hover {
+  background: #f9c58819;
+}
+.contents-list small {
+  width: 30px;
+}
+.portfolio-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.portfolio-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 4px;
+}
+.project-row strong,
+.project-row small {
+  display: block;
+}
+.project-row span:last-child {
+  margin-left: auto;
+}
+.project-row small {
+  font-size: 12px;
+  margin-top: 3px;
+}
+.project-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 142px;
+  background: #473b58;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.project-art i {
+  display: block;
+  background: #f4bb88;
+}
+.project-row .project-art {
+  height: 40px;
+  width: 62px;
+  flex: none;
+  gap: 2px;
+}
+.art-moosich i {
+  width: 5%;
+  height: 44%;
+  border-radius: 30px;
+  transform: scaleY(0.45);
+}
+.art-moosich i:nth-child(3n) {
+  transform: scaleY(1.6);
+}
+.art-moosich i:nth-child(2n) {
+  transform: scaleY(0.85);
+}
+.art-willowmere {
+  background: #38483b;
+  align-items: end;
+  padding-bottom: 13px;
+}
+.art-willowmere i {
+  width: 12%;
+  height: 35%;
+  background: #dab185;
+  clip-path: polygon(50% 0, 100% 39%, 91% 39%, 91% 100%, 9% 100%, 9% 39%, 0 39%);
+}
+.art-willowmere i:nth-child(2n) {
+  height: 65%;
+  background: #a8b17d;
+}
+.art-memora {
+  background: #75493c;
+}
+.art-memora i {
+  width: 11%;
+  height: 55%;
+  background: linear-gradient(150deg, #537578 40%, #f0b875 41%, #a86750 68%);
+  border: solid #f7e8d0;
+  border-width: 4px 4px 9px;
+  transform: rotate(9deg);
+}
+.art-memora i:nth-child(2n) {
+  transform: rotate(-10deg);
+}
+.art-honeypot {
+  background: #253a48;
+}
+.art-honeypot i {
+  width: 8%;
+  aspect-ratio: 1;
+  transform: translateY(-40%) rotate(45deg);
+  background: #85c6b1;
+  border-radius: 3px;
+}
+.art-honeypot i:nth-child(2n) {
+  transform: translateY(45%) rotate(45deg);
+  background: #f0bd80;
+}
+.art-room {
+  background: #182943;
+}
+.art-room i {
+  width: 6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 18px #f4bb8890;
+}
+.art-room i:not(:first-child) {
+  display: none;
+}
+.project-detail h3 {
+  font:
+    500 clamp(28px, 5vw, 51px)/1.1 'Cormorant Garamond',
+    Georgia,
+    serif;
+  margin: 9px 0;
+}
+.project-detail .eyebrow {
+  margin: 12px 0 0;
+}
+.technology {
+  list-style: none;
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 0;
+}
+.technology li {
+  background: #ffc38217;
+  border: 1px solid #f7cca031;
+  border-radius: 20px;
+  padding: 3px 9px;
+  font-size: 13px;
+}
+.project-detail summary {
+  padding: 11px 0;
+  cursor: pointer;
+  border-top: 1px solid #ffffff24;
+}
+.project-detail li,
+.honours li {
+  line-height: 1.55;
+}
+.timeline {
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid #e7b97a88;
+  margin: 0 0 0 4px;
+}
+.timeline li {
+  padding: 0 0 22px 18px;
+}
+.timeline h3,
+.honours h3 {
+  margin: 5px 0;
+}
+.skill-list > div,
+.honours > div {
+  padding: 12px 0;
+  border-bottom: 1px solid #ffffff22;
+}
+.skill-list dt {
+  font-weight: bold;
+  color: #ffd295;
+}
+.skill-list dd {
+  margin: 4px 0 0;
+}
+.contact-card input {
+  background: #101522;
+  border: 1px solid #fff3;
+  color: inherit;
+  font: inherit;
+  width: min(100%, 400px);
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 6px;
+}
+.resume-paper {
+  background: #f5eddf;
+  color: #242329;
+  padding: clamp(18px, 4vw, 44px);
+  border-radius: 5px;
+}
+.resume-paper h1,
+.resume-print h1 {
+  font-size: 32px;
+  letter-spacing: 0;
+}
+.resume-paper h2,
+.resume-print h2 {
+  font: 600 17px/1.2 inherit;
+  border-bottom: 1px solid #0003;
+  padding-bottom: 4px;
+  margin: 12px 0 6px;
+}
+.resume-paper p {
+  color: #242329;
+  margin: 4px 0;
+  font-size: 14px;
+}
+.resume-print {
+  padding: 25px;
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  color: #25252a;
+}
+.resume-print h2 {
+  font: 700 13px system-ui;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+.resume-print p {
+  font: 12px/1.32 system-ui;
+  margin: 4px 0;
+}
+.resume-print h1 {
+  margin: 0 0 4px;
+}
+.resume-print .portfolio-actions {
+  color: #292138;
+}
+.resume-print .print-button {
+  color: #fff;
+}
+@page {
+  size: A4;
+  margin: 13mm;
+}
+@media print {
+  .resume-print {
+    padding: 0;
+    max-width: none;
+  }
+  .resume-print .portfolio-actions {
+    display: none;
+  }
+  .resume-print p {
+    break-inside: avoid;
+  }
+}
+.scene-poster {
+  position: absolute;
+  inset: 0;
+  background: #131a28 center/cover no-repeat;
+}
+.title .owner {
+  padding-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: clamp(13px, 1.2vw, 18px);
+}
+.title .field {
+  padding-top: 5px;
+  font-size: clamp(12px, 1.08vw, 15px);
+  color: #ead8c1;
+}
+.room-entry-actions {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(20px, 6vh, 60px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.room-entry-actions a,
+.room-portfolio-link {
+  color: #ffe1b4;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 13px;
+  min-height: 44px;
+}
+.inspect .page {
+  max-height: min(75dvh, 720px);
+  overflow: auto;
+}
+.inspect .page.read,
+.inspect .page.browse,
+.inspect .page.detail {
+  max-width: min(94vw, 660px);
+}
+.page.read .eyebrow,
+.page.read small {
+  color: #644228;
+}
+.page.read p {
+  color: #362b2c;
+}
+@media (max-width: 650px) {
+  .portfolio-layout {
+    display: block;
+    padding: 18px;
+  }
+  .portfolio-layout nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    border-bottom: 1px solid #fff3;
+    margin-bottom: 22px;
+  }
+  .portfolio-layout nav a {
+    font-size: 13px;
+    padding: 9px 7px;
+  }
+  .portfolio-mast {
+    font-size: 13px;
+  }
+  .entry .modes {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .room-portfolio-link {
+    font-size: 13px;
+  }
+}
+.scene-poster {
+  pointer-events: none;
+}
+.room-portfolio-link {
+  pointer-events: auto;
+}
+.resume-paper h2 {
+  font: 700 15px/1.25 system-ui;
+}

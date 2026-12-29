@@ -1,0 +1,42 @@
+.inspector {
+  position: fixed;
+  z-index: 10;
+  right: 12px;
+  top: 13%;
+  width: 262px;
+  max-height: 72dvh;
+  overflow: auto;
+  border: 1px solid #766551;
+  border-radius: 12px;
+  background: #121823;
+  color: #efe7dc;
+  padding: 14px;
+  font-size: 14px;
+}
+.inspector label {
+  min-height: 32px;
+  margin: 4px 0;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.inspector :is(select, input, textarea) {
+  width: 118px;
+  max-width: 54%;
+  margin: 0;
+}
+.inspector input[type='checkbox'] {
+  width: 20px;
+}
+.inspector button {
+  min-height: 34px;
+  margin: 6px 0;
+  padding: 0 8px;
+  font-size: 14px;
+  width: 100%;
+}
+.inspector summary {
+  cursor: pointer;
+}
+main[data-hide='true'] > :is(header, footer, #cue) {
+  display: none;
+}
