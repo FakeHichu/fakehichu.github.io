@@ -4,29 +4,34 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "loft": "VITE_LOFT=1 vite",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "qa": "node tests/play.mjs"
+    "qa": "node tests/play.mjs",
+    "qa:loft": "node tests/loft.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/doto": "^6.0.1",
+    "@fontsource-variable/manrope": "5",
+    "@fontsource/cormorant-garamond": "5",
     "@react-three/fiber": "9.8.2",
+    "cmdk": "1.1.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "three": "0.188.0",
-    "@fontsource-variable/manrope": "5",
-    "@fontsource/cormorant-garamond": "5"
+    "sonner": "2.0.8",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@types/react": "19",
     "@types/react-dom": "19",
     "@types/three": "0.188",
+    "@vitejs/plugin-react": "6",
+    "playwright": "1",
+    "prettier": "3",
     "typescript": "~5.9.3",
     "vite": "8",
-    "@vitejs/plugin-react": "6",
-    "vitest": "5",
-    "playwright": "1",
-    "prettier": "3"
+    "vitest": "5"
   }
 }

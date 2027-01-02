@@ -88,12 +88,15 @@ export function Inspection({
   operate,
   back,
   done,
+  children,
 }: {
   state: State
   arrived: boolean
   operate: () => void
   back: () => void
   done: boolean
+  /** More controls for the same object, when the room has them. */
+  children?: ReactNode
 }) {
   const item = s.focus!
   return (
@@ -160,6 +163,7 @@ export function Inspection({
               )}
             </>
           )}
+          {children}
           <button className="primary" onClick={back}>
             {done && s.mode === 'story'
               ? 'Finish story'

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+references/
+.private/
+review/
+.env*
+!.env.example
+*.log
+*.zip
+playwright-report/
+test-results/
+art/cache/
+__pycache__/

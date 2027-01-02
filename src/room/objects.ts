@@ -1,4 +1,4 @@
-import type { Section } from '../content/portfolio'
+import { sections, type Section } from '../content/portfolio'
 import { glass, anchors, layouts, type Layout, type V } from './layouts'
 export const chapters = ['firstLight', 'introduction', 'work', 'horizon'] as const
 export type Chapter = (typeof chapters)[number]
@@ -171,7 +171,7 @@ export function bindings(lamp: 'enamelArc' | 'pleated'): Binding[] {
       variant: 'digital',
       action: 'time',
       section: 'behind',
-      heading: 'Behind the room',
+      heading: sections.behind,
     },
     {
       id: 'id-card',

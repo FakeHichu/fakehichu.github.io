@@ -1,3 +1,5 @@
+import { v2 as loft } from '../switch'
+
 export const identity = {
   name: 'Hichu',
   fullName: 'Hidhesh A Pillai',
@@ -55,8 +57,9 @@ export const honours = [
   ],
 ]
 export const coursework = 'ISC2 Introduction to Cybersecurity'
-export const behind =
-  'I built the bedroom in React Three Fiber with procedural furniture, original textures and a layered monsoon skyline. The room uses a shared lighting shader, independent furniture anchors and interchangeable layouts. Pointer and keyboard inspections share the same actions, and saved story discoveries stay on your device. The portfolio can also be read as a standalone HTML page.'
+export const behind = loft
+  ? 'I built the loft in React Three Fiber. The rooms are modelled in code with Blender, and the light is worked out ahead of time and painted into the textures, so a phone only has to draw the result. One layout file places the furniture, the collision and the camera views. Keyboard, mouse and touch share the same actions, and saved story discoveries stay on your device. The portfolio can also be read as a standalone HTML page.'
+  : 'I built the bedroom in React Three Fiber with procedural furniture, original textures and a layered monsoon skyline. The room uses a shared lighting shader, independent furniture anchors and interchangeable layouts. Pointer and keyboard inspections share the same actions, and saved story discoveries stay on your device. The portfolio can also be read as a standalone HTML page.'
 export const resumeFile = 'Hidhesh_A_Pillai_Resume.pdf'
 
 export const projects = [
@@ -140,8 +143,9 @@ export const projects = [
     id: 'room',
     name: '02:17 AM',
     category: 'Interactive web experience',
-    description:
-      'A monsoon bedroom that you can explore through the objects on my desk and around the room.',
+    description: loft
+      ? 'A two-storey night loft that you can walk through, with my work and interests in the objects around it.'
+      : 'A monsoon bedroom that you can explore through the objects on my desk and around the room.',
     tech: ['React', 'TypeScript', 'Three.js', 'React Three Fiber', 'Vite'],
     features: [
       'Interactive furniture and lighting',
@@ -160,8 +164,10 @@ export const portfolio = {
   place: 'Coimbatore',
   time: '02:17',
   introduction: identity.intro[0],
-  firstLight: 'One more thing before I sleep.',
-  horizon: 'I’m still building. If you’re working on something interesting, I’d love to hear about it.',
+  firstLight: loft ? 'Still up. Clearly.' : 'One more thing before I sleep.',
+  horizon: loft
+    ? 'Working on something odd? Write to me. I’m probably awake.'
+    : 'I’m still building. If you’re working on something interesting, I’d love to hear about it.',
   projects,
 }
 
@@ -174,6 +180,6 @@ export const sections = {
   coursework: 'Coursework',
   resume: 'Resume',
   contact: 'Contact',
-  behind: 'Behind the room',
+  behind: loft ? 'Behind the loft' : 'Behind the room',
 }
 export type Section = keyof typeof sections

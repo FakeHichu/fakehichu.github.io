@@ -1,0 +1,1074 @@
+.choices {
+  position: static;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.choices .spotlight-card {
+  padding: 0;
+  border-radius: 24px;
+  background: var(--glass);
+  box-shadow: var(--lit), var(--lift);
+  backdrop-filter: var(--blur);
+  pointer-events: auto;
+  transition: transform 0.3s var(--spring);
+}
+.choices .spotlight-card.primary {
+  background: var(--sand);
+  color: var(--ink);
+}
+.choices .spotlight-card:active {
+  transform: scale(0.97);
+}
+.choices a {
+  display: grid;
+  gap: 4px;
+  padding: 18px 28px;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.choices strong {
+  font-size: 18px;
+}
+.choices span {
+  font-size: 14px;
+}
+.loft-load a {
+  color: var(--sand);
+}
+.loft .scene {
+  cursor: crosshair;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--edge);
+  border-radius: 99px;
+  background: var(--glass);
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  pointer-events: auto;
+}
+.pill.primary {
+  background: var(--sand);
+  color: var(--ink);
+}
+.loft nav a.pill {
+  width: auto;
+}
+.loft :is(.progress, .keys) {
+  padding: 8px 12px;
+  border-radius: 99px;
+  background: var(--glass);
+}
+.loft .keys:after {
+  content: none;
+}
+.loft .explore {
+  padding: 0 16px;
+  border-radius: 99px;
+  background: var(--glass);
+}
+.veil {
+  position: absolute;
+  inset: 0;
+  background: var(--shade);
+  opacity: 0;
+  pointer-events: none;
+}
+.reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px #0008;
+  pointer-events: none;
+}
+.aimed {
+  position: absolute;
+  top: calc(50% + 32px);
+  left: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.aimed kbd {
+  padding: 0 8px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  font: inherit;
+}
+.stick {
+  display: none;
+}
+@media (pointer: coarse) {
+  .stick {
+    position: absolute;
+    left: 24px;
+    bottom: 160px;
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    border: 1px solid var(--edge);
+    border-radius: 50%;
+    background: var(--glass);
+    touch-action: none;
+  }
+  .stick i {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--sand);
+  }
+  .aimed kbd,
+  .loft .keys {
+    display: none;
+  }
+}
+@media (pointer: coarse) and (max-height: 540px) {
+  .stick {
+    bottom: 80px;
+  }
+}
+@media (max-width: 650px) {
+  .choices {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .loft .modes {
+    flex-wrap: wrap;
+  }
+}
+.loft .menu h3 {
+  margin: 16px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sand);
+}
+.finds :is(ul, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.aside .tally {
+  display: block;
+  margin-top: 16px;
+}
+.deck {
+  margin: 8px 0 16px;
+  padding: 16px;
+  border: 1px solid var(--edge-accent);
+  border-radius: 12px;
+  background: var(--tube);
+  color: var(--accent);
+  font-family: ui-monospace, 'Cascadia Mono', Menlo, monospace;
+  font-size: 14px;
+}
+.deck pre {
+  height: min(28dvh, 208px);
+  margin: 0;
+  overflow: auto;
+  font: inherit;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.deck form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+.deck input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 1px solid var(--edge-accent);
+  background: none;
+  color: inherit;
+  font: inherit;
+  /* Anything smaller makes iOS zoom the page. */
+  font-size: 16px;
+}
+.deck .keys-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.deck .keys-row button {
+  margin: 0;
+  border-color: var(--edge-accent);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+/* Glass. One floating layer above the room: controls, cards and menus. Nothing inside a glass card is glass again.
+   Colour stays for the main action, edges are hairlines lit from above, and inner corners follow the outer ones. */
+:is(.loft, .entry) {
+  /* Four layers of night: the dark behind everything, the pane, a raised row on it and the row under a finger. */
+  --shade: color-mix(in srgb, var(--ink) 45%, black);
+  --pane: color-mix(in srgb, var(--midnight) 45%, var(--ink));
+  --glass: color-mix(in srgb, var(--pane) 60%, transparent);
+  --glass-thick: color-mix(in srgb, color-mix(in srgb, var(--accent) 5%, var(--pane)) 80%, transparent);
+  --glass-hover: color-mix(in srgb, color-mix(in srgb, var(--accent) 22%, var(--pane)) 72%, transparent);
+  --pane-side: color-mix(in srgb, var(--accent-deep) 30%, var(--midnight));
+  --fill: color-mix(in srgb, var(--paper) 8%, transparent);
+  --fill-2: color-mix(in srgb, var(--accent) 22%, transparent);
+  --wash: color-mix(in srgb, var(--accent) 9%, transparent);
+  /* Two strengths of text and three of line. The accent is for what can be done and what is chosen. */
+  --text-2: color-mix(in srgb, var(--paper) 78%, transparent);
+  --edge: color-mix(in srgb, var(--paper) 15%, transparent);
+  --edge-2: color-mix(in srgb, var(--accent) 55%, transparent);
+  --edge-accent: color-mix(in srgb, var(--accent) 35%, transparent);
+  --shadow: color-mix(in srgb, var(--shade) 62%, transparent);
+  --tube: color-mix(in srgb, var(--accent-deep) 9%, #0a0705);
+  --sand: var(--accent);
+  --lit: inset 0 1px 0 #ffffff33, inset 0 -1px 0 #ffffff0d;
+  --lift: 0 8px 32px var(--shadow);
+  --blur: blur(20px) saturate(1.7);
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --bounce: cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+.loft :is(header, footer) :is(.pill, button):not(.primary),
+.loft .aimed button,
+.loft :is(.progress, .keys),
+.loft .inspect .dismiss {
+  border: 1px solid var(--edge);
+  background: var(--glass);
+  box-shadow: var(--lit), var(--lift);
+  backdrop-filter: var(--blur);
+  text-shadow: none;
+}
+.loft :is(.pill, button) {
+  transition:
+    transform 0.25s var(--spring),
+    background 0.18s,
+    border-color 0.18s;
+}
+.loft :is(.pill, button):not(:disabled):active {
+  transform: scale(0.96);
+  transition-duration: 0.09s;
+}
+.loft :is(header, footer) :is(.pill, button):not(.primary):hover,
+.loft .aimed button:hover,
+.loft .inspect .dismiss:hover {
+  border-color: var(--edge-2);
+  background: var(--glass-hover);
+}
+.loft .explore {
+  min-height: 46px;
+  color: inherit;
+}
+.loft .keys {
+  box-shadow: none;
+  font-size: 13px;
+}
+.loft .aimed button {
+  animation: rise 0.25s var(--spring);
+}
+.loft .aimed kbd {
+  border-color: var(--edge);
+  background: var(--fill);
+  font-size: 13px;
+}
+.loft .menu article,
+.loft .ending article,
+.loft .page:not(.read, .browse) {
+  border: 1px solid var(--edge);
+  border-radius: 28px;
+  background: var(--glass-thick);
+  box-shadow:
+    var(--lit),
+    0 24px 64px var(--shadow);
+  backdrop-filter: blur(32px) saturate(1.7);
+  animation: rise 0.38s var(--spring);
+}
+.loft dialog:not(.inspect)::backdrop {
+  background: color-mix(in srgb, var(--shade) 40%, transparent);
+  backdrop-filter: none;
+}
+.loft .menu article {
+  max-height: min(84dvh, 760px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 28px;
+}
+/* Grouped rows in the manner of a settings list. */
+.loft .menu article > :is(button:not(.dismiss), label) {
+  min-height: 52px;
+  margin: 0 0 1px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--fill);
+  backdrop-filter: none;
+}
+.loft .menu article > :is(h2, h3, .portfolio-actions) + :is(button, label) {
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+.loft .menu article > :is(button, label):not(.dismiss):is(:last-child, :has(+ :not(button, label))) {
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+.loft .menu article > button:not(.dismiss):hover {
+  background: var(--fill-2);
+}
+.loft .menu article > button small {
+  color: var(--text-2);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.loft .menu .finds {
+  margin-top: 16px;
+}
+.loft .menu .dismiss {
+  position: absolute;
+  border-color: transparent;
+  background: var(--fill);
+  backdrop-filter: none;
+}
+.loft .page button:not(.primary) {
+  border-color: transparent;
+  background: var(--fill);
+  backdrop-filter: none;
+}
+.loft .page.read button:not(.primary) {
+  background: #3e3232;
+}
+.loft .deck {
+  border-radius: 16px;
+  background: var(--tube);
+}
+.loft .deck .keys-row button {
+  border: 1px solid var(--edge-accent);
+  background: var(--wash);
+}
+.loft .stick {
+  border-color: var(--edge);
+  background: var(--glass);
+  box-shadow: var(--lit);
+}
+.loft .stick i {
+  background: var(--accent);
+  box-shadow: 0 2px 12px #0006;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+@media (max-width: 650px) {
+  /* Menus rise from the bottom edge, within reach of a thumb. */
+  .loft dialog.menu {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+  }
+  .loft .menu article {
+    width: 100%;
+    max-height: 78dvh;
+    padding: 32px 20px max(24px, env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 28px 28px 0 0;
+    animation-name: sheet;
+  }
+}
+@keyframes sheet {
+  from {
+    transform: translateY(100%);
+  }
+}
+/* Blurring a live scene costs frames, so slower settings and personal preferences get a solid material. */
+.loft[data-light='true'] {
+  --glass: color-mix(in srgb, var(--pane) 94%, transparent);
+  --glass-thick: color-mix(in srgb, var(--pane) 97%, transparent);
+  --blur: none;
+}
+.loft[data-light='true'] .menu article,
+.loft[data-light='true'] .page:not(.read, .browse) {
+  backdrop-filter: none;
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :is(.loft, .entry) {
+    --glass: var(--pane);
+    --glass-thick: var(--pane);
+    --edge: color-mix(in srgb, var(--paper) 55%, transparent);
+    --blur: none;
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  :is(.loft, .entry) {
+    --glass: color-mix(in srgb, var(--pane) 94%, transparent);
+    --glass-thick: color-mix(in srgb, var(--pane) 97%, transparent);
+  }
+}
+.loft input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16px;
+}
+
+/* cmdk: the searchable list of objects. */
+.loft [cmdk-input] {
+  width: 100%;
+  height: 48px;
+  margin-bottom: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--fill);
+  color: inherit;
+  /* Anything smaller makes iOS zoom the page. */
+  font:
+    500 16px 'Manrope Variable',
+    sans-serif;
+}
+.loft [cmdk-input]::placeholder {
+  color: var(--text-2);
+}
+.loft [cmdk-group-heading] {
+  margin: 16px 0 8px;
+  color: var(--sand);
+  font-size: 14px;
+  font-weight: 600;
+}
+.loft [cmdk-item] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  margin-bottom: 1px;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: var(--fill);
+  font-weight: 600;
+  cursor: pointer;
+  scroll-margin: 32px;
+}
+.loft [cmdk-item][data-selected='true'] {
+  background: var(--fill-2);
+  box-shadow: inset 2px 0 0 var(--sand);
+}
+.loft [cmdk-item]:first-child {
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+.loft [cmdk-item]:last-child {
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+.loft [cmdk-item] small {
+  color: var(--text-2);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: right;
+}
+.loft [cmdk-empty] {
+  padding: 24px 16px;
+  text-align: center;
+}
+.loft [data-sonner-toast][data-styled='true'] {
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: var(--glass-thick);
+  box-shadow: var(--lit), var(--lift);
+  color: var(--paper);
+  font-family: 'Manrope Variable', sans-serif;
+  backdrop-filter: var(--blur);
+}
+/* These rules are more specific than the shared one, so the in-app setting is repeated here. */
+.loft[data-still='true'] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* The opening: a film frame that closes in on the hallway and opens again at the door. */
+.intro .scene {
+  cursor: default;
+}
+.intro .bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 9vh;
+  background: var(--shade);
+  pointer-events: none;
+  transition: transform 1.2s var(--spring);
+}
+.intro .bar + .bar {
+  top: auto;
+  bottom: 0;
+}
+.intro[data-act='open'] .bar {
+  transform: translateY(-100%);
+}
+.intro[data-act='open'] .bar + .bar {
+  transform: translateY(100%);
+}
+.intro .stamp {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 46px;
+  text-shadow: 0 1px 6px #000;
+}
+.intro header {
+  z-index: 1;
+  top: max(calc(4.5vh - 23px), 12px);
+}
+.intro footer {
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  bottom: max(11vh, 88px);
+  text-align: center;
+}
+.intro .line {
+  font: italic 500 clamp(24px, 2.4vw, 34px)/1.2 var(--serif);
+  text-shadow: 0 2px 16px #000;
+  animation: caption 0.9s ease-out;
+}
+.intro footer button {
+  animation: rise 0.5s 0.15s var(--spring) backwards;
+}
+.flood {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #ffe9c4, #ffb866 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@keyframes caption {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+/* A memory is told like a title card: when, what, and one line in the first person. */
+.intro .memory {
+  max-width: min(760px, 88vw);
+  text-shadow: 0 2px 18px #000;
+  animation: caption 1s 0.5s ease-out backwards;
+}
+.intro .memory h2 {
+  margin: 8px 0;
+  font-size: clamp(30px, 4vw, 56px);
+  text-wrap: balance;
+}
+.intro .memory p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.intro .memory ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+.intro .memory li {
+  color: color-mix(in srgb, var(--paper) 62%, transparent);
+  transition: color 0.4s;
+}
+.intro .memory li[data-on='true'] {
+  color: var(--accent);
+}
+.intro .dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.intro .dots i {
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  background: var(--track);
+  transition: background 0.4s;
+}
+.intro .dots i[data-on='true'] {
+  background: var(--accent);
+}
+@media (max-width: 650px) {
+  .intro header {
+    top: 16px;
+  }
+}
+/* The loft appears out of the light it was opened with. */
+.loft-load {
+  animation: caption 0.4s;
+}
+[data-arriving='true'] > .flood {
+  opacity: 1;
+}
+[data-arriving='true'] > .flood[data-gone='true'] {
+  opacity: 0;
+  transition: opacity 1.1s ease-out;
+}
+[data-arriving='true'] .loft-load,
+[data-arriving='true'] .loft-load a {
+  color: #2b1a10;
+}
+
+/* Depth. Cards fold out of the scene, lean towards the mouse and catch the light as they turn. --tx and --ty run from
+   -1 to 1 and stay at 0 on touch screens and with reduced motion, where everything lies flat and still. */
+.loft {
+  --tx: 0;
+  --ty: 0;
+}
+.loft .inspect article,
+.loft dialog:not(.inspect) {
+  perspective: 1100px;
+}
+.loft .page,
+.loft :is(.menu, .ending) article {
+  transform: rotateX(calc(var(--ty) * -4deg)) rotateY(calc(var(--tx) * 6deg));
+  transition: transform 0.35s ease-out;
+}
+.loft .page:not(.read, .browse),
+.loft :is(.menu, .ending) article {
+  background:
+    radial-gradient(
+      circle 420px at calc(50% + var(--tx) * 50%) calc(40% + var(--ty) * 50%),
+      #ffffff21,
+      transparent
+    ),
+    var(--glass-thick);
+  /* The lit rim and the thickness of the pane move to the far side as it turns. */
+  box-shadow:
+    inset calc(var(--tx) * 1.5px) calc(1px + var(--ty) * 1px) 0 #ffffff4d,
+    inset 0 0 32px #ffffff0a,
+    calc(var(--tx) * -3px) calc(3px + var(--ty) * -2px) 0 var(--pane-side),
+    calc(var(--tx) * -24px) calc(28px + var(--ty) * -12px) 64px var(--shadow);
+}
+.loft .inspect .page {
+  transform-origin: 50% 100%;
+  animation: unfold 0.6s var(--spring);
+}
+.loft :is(.menu, .ending) article {
+  animation: swing 0.5s var(--spring);
+}
+/* Layers inside a card slide by different amounts, which reads as distance. */
+.loft .page > :is(h2, small),
+.loft .menu h2 {
+  translate: calc(var(--tx) * 5px) calc(var(--ty) * 3px);
+}
+.loft .page > button,
+.loft .page .deck {
+  translate: calc(var(--tx) * 9px) calc(var(--ty) * 5px);
+}
+.loft .page > :is(h2, small, button),
+.loft .page .deck,
+.loft .menu h2 {
+  transition:
+    translate 0.35s ease-out,
+    transform 0.12s ease-out,
+    box-shadow 0.12s ease-out,
+    background 0.18s;
+}
+/* Keys with a side to them. Pressing one pushes it in. */
+.loft .page button:not(.primary),
+.loft .deck .keys-row button {
+  box-shadow:
+    inset 0 1px 0 #ffffff3d,
+    0 3px 0 var(--shade),
+    0 6px 14px #0006;
+}
+.loft .primary:is(button, a) {
+  box-shadow:
+    inset 0 1px 0 #fff9,
+    0 3px 0 var(--accent-deep),
+    0 8px 20px #0007;
+}
+.loft :is(.page button, .deck button, .primary):not(:disabled):hover {
+  transform: translateY(-1px);
+}
+.loft :is(.page button, .deck button, .primary):not(:disabled):active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 5px #0006,
+    0 0 0 #0000;
+}
+.loft .aimed {
+  perspective: 600px;
+}
+.loft .aimed button {
+  animation: flip 0.35s var(--spring);
+}
+.loft [cmdk-item] {
+  transition: transform 0.18s var(--spring);
+}
+.loft [cmdk-item][data-selected='true'] {
+  transform: translateX(4px);
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(48px) rotateX(-62deg) scale(0.86);
+  }
+}
+@keyframes swing {
+  from {
+    opacity: 0;
+    transform: rotateY(-24deg) rotateX(8deg) scale(0.9);
+  }
+}
+@keyframes flip {
+  from {
+    opacity: 0;
+    transform: rotateX(-80deg);
+  }
+}
+@media (max-width: 650px) {
+  .loft .menu article {
+    animation: sheet 0.38s var(--spring);
+  }
+}
+.loft [data-sonner-toast][data-styled='true'] [data-description] {
+  color: var(--text-2);
+}
+
+/* Looking at something. The object keeps one side of the screen and its card takes the other, so nothing covers it.
+   explorer.ts slides the picture by the matching amount at the same width-to-height ratio. */
+.loft .inspect article {
+  height: 100%;
+  min-height: 0;
+  padding: 88px var(--pad) 32px;
+  overflow: hidden;
+  background: linear-gradient(90deg, transparent 45%, color-mix(in srgb, var(--shade) 50%, transparent));
+  cursor: grab;
+  touch-action: none;
+}
+.loft .inspect article:active {
+  cursor: grabbing;
+}
+.loft .inspect .page {
+  align-self: center;
+  justify-self: end;
+  width: min(38vw, 500px);
+  max-width: none;
+  max-height: 100%;
+  margin: 0;
+  padding: 28px;
+  overscroll-behavior: contain;
+  cursor: auto;
+  touch-action: auto;
+}
+.loft .inspect .page:is(.read, .browse) {
+  width: min(42vw, 600px);
+}
+.loft .inspect .page {
+  transform-origin: 100% 50%;
+  animation-name: turn;
+}
+@keyframes turn {
+  from {
+    opacity: 0;
+    transform: translateX(56px) rotateY(-38deg) scale(0.92);
+  }
+}
+.loft .page > small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* The same diamond that floats over the object in the room. */
+.loft .page > small::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  rotate: 45deg;
+}
+.loft .page h2 {
+  margin: 8px 0 12px;
+  text-wrap: balance;
+}
+.loft .page button {
+  min-height: 46px;
+  margin: 8px 8px 0 0;
+}
+.loft .page > .primary {
+  display: flex;
+  margin-top: 16px;
+}
+.loft .page > a,
+.loft .page > .portfolio-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin: 8px 20px 0 0;
+}
+.loft .page p + p {
+  margin-top: 12px;
+}
+.loft .page:not(.read) > :is(p, .hint) {
+  color: var(--text-2);
+}
+.loft .page .hint {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+.loft .page a:not(.pill) {
+  color: var(--accent);
+}
+.loft .page.read a:not(.pill) {
+  color: #6b3d16;
+}
+@media (max-aspect-ratio: 21/20) {
+  .loft .inspect article {
+    padding: 72px 0 0;
+    align-items: end;
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--shade) 55%, transparent),
+      transparent 60%
+    );
+  }
+  .loft .inspect .page,
+  .loft .inspect .page:is(.read, .browse) {
+    align-self: end;
+    justify-self: center;
+    width: min(100%, 640px);
+    max-height: 54dvh;
+    padding: 20px 20px max(20px, env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 28px 28px 0 0;
+    transform-origin: 50% 100%;
+    animation-name: unfold;
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 21/20) {
+  .loft .inspect article {
+    padding: 12px 16px;
+  }
+  .loft .inspect .page,
+  .loft .inspect .page:is(.read, .browse) {
+    width: 46vw;
+    padding: 16px;
+  }
+}
+
+/* Live controls. */
+.loft input[type='range'] {
+  --at: 50%;
+  height: 32px;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+.loft input[type='range']::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent) var(--at), var(--track) var(--at));
+}
+.loft input[type='range']::-moz-range-track {
+  height: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent) var(--at), var(--track) var(--at));
+}
+.loft input[type='range']::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -8px;
+  appearance: none;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.loft input[type='range']::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.loft input[type='range']:disabled {
+  opacity: 0.45;
+}
+.loft {
+  --track: color-mix(in srgb, var(--paper) 22%, transparent);
+}
+.loft .dimmer {
+  min-height: 52px;
+  margin: 12px 0 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--fill);
+  backdrop-filter: none;
+}
+.meter {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 8px;
+}
+.meter i {
+  flex: 1;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--track);
+  transition: background 0.3s;
+}
+.meter i[data-on='true'] {
+  background: var(--accent);
+}
+.stages {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 8px;
+  margin: 16px 0 8px;
+  padding: 0;
+  list-style: none;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.stages li::before {
+  content: '';
+  display: block;
+  height: 8px;
+  margin-bottom: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent) 50%, var(--track) 50%) 100% 0 / 200% 100%;
+}
+.stages li:is([data-on='true'], [data-now='true']) {
+  color: var(--paper);
+}
+.stages li[data-on='true']::before {
+  background-position: 0 0;
+}
+.stages li[data-now='true']::before {
+  animation: fill var(--time) linear forwards;
+}
+@keyframes fill {
+  to {
+    background-position: 0 0;
+  }
+}
+.garage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+.loft .page .garage button {
+  justify-content: flex-start;
+  min-height: 56px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 16px;
+  text-align: left;
+}
+.garage i {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--edge-2);
+  border-radius: 50%;
+}
+.garage small {
+  display: block;
+  color: var(--text-2);
+  letter-spacing: 0;
+}
+.loft .page .garage button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--fill-2);
+}
+.loft button[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.7;
+}
+/* One focus ring everywhere, in the colour of whatever is being looked at. */
+.loft :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* This is a place, not a page: dragging across it must never pick up words. Whatever is meant to be typed in or copied
+   still works. */
+.loft,
+.loft dialog,
+.loft [data-sonner-toaster] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.loft :is(input, textarea, [contenteditable]) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+.loft :is(a, img) {
+  -webkit-user-drag: none;
+}
+
+/* What is on a card arrives one line after another, just behind the card itself. */
+.loft .inspect .page > * {
+  animation: settle 0.55s var(--spring) backwards;
+  animation-delay: calc(0.1s + var(--line, 0) * 0.045s);
+}
+.loft .inspect .page > :nth-child(2) {
+  --line: 1;
+}
+.loft .inspect .page > :nth-child(3) {
+  --line: 2;
+}
+.loft .inspect .page > :nth-child(4) {
+  --line: 3;
+}
+.loft .inspect .page > :nth-child(n + 5) {
+  --line: 4;
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 18px 10px;
+  }
+}
+/* Buttons give under a finger and spring back. */
+.loft :is(.pill, .page button, .aimed button) {
+  transition:
+    transform 0.45s var(--bounce),
+    translate 0.35s ease-out,
+    box-shadow 0.2s ease-out,
+    background 0.18s;
+}
+.loft :is(.pill, .aimed button):hover {
+  transform: translateY(-2px);
+}
+.loft :is(.pill, .page button, .aimed button):active {
+  transform: translateY(2px) scale(0.96);
+  transition-duration: 0.08s;
+}

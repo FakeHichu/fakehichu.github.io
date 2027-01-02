@@ -1,0 +1,40 @@
+/* The loft's lettering. Big headings are lit dot by dot, like the clock on the wall and the number on the door. Small
+   titles and everything meant for reading stay in a plain face, and nothing leans. The original bedroom keeps its own look. */
+[data-look='loft'] {
+  --serif: 'Doto Variable', ui-monospace, monospace;
+}
+[data-look='loft'] :is(h1, h2, h3, em) {
+  font-style: normal;
+}
+[data-look='loft'] :is(h1, h2) {
+  font-family: var(--serif);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+[data-look='loft'] h1 em {
+  margin-left: -0.35em;
+}
+/* Paper is printed, not lit. */
+[data-look='loft'] :is(h3, .page.read h2) {
+  font-family: 'Manrope Variable', sans-serif;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+[data-look='loft'] .intro .line {
+  font:
+    600 clamp(19px, 1.7vw, 24px)/1.4 'Manrope Variable',
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+[data-look='loft'] .intro .stamp {
+  font: 900 20px/46px var(--serif);
+  letter-spacing: 0;
+}
+[data-look='loft'] .intro .memory {
+  max-width: min(640px, 88vw);
+}
+[data-look='loft'] .intro .memory h2 {
+  font-size: clamp(28px, 3.4vw, 48px);
+}

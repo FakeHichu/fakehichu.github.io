@@ -2,8 +2,8 @@ import { chromium } from 'playwright'
 import { mkdirSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 mkdirSync('review', { recursive: true })
-const prod = 'http://localhost:4173/',
-  dev = 'http://localhost:5173/'
+const prod = process.env.PROD_URL || 'http://localhost:4173/',
+  dev = process.env.DEV_URL || 'http://localhost:5173/'
 const executablePath =
   process.env.BROWSER || (existsSync('/usr/bin/brave-browser') ? '/usr/bin/brave-browser' : undefined)
 const launch = (extra = []) =>

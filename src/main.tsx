@@ -1,14 +1,13 @@
 import {
-  Component,
   lazy,
   Suspense,
   useEffect,
+  useLayoutEffect,
   useCallback,
   useMemo,
   useReducer,
   useState,
   useRef,
-  type ReactNode,
 } from 'react'
 import { createRoot } from 'react-dom/client'
 import { initial, missing, reduce, save } from './experience/story'
@@ -17,29 +16,23 @@ import { portfolio as copy } from './content/portfolio'
 import { asset, PortfolioPage, ResumeText, SectionContent, readRoute, sectionKeys } from './ui/Portfolio'
 import { sections, type Section } from './content/portfolio'
 import { Icon, Inspection, Modal } from './ui/Pages'
+import { Boundary } from './ui/Boundary'
+import { Opening } from './loft/Opening'
+import { v2 } from './switch'
 import '@fontsource-variable/manrope'
 import '@fontsource/cormorant-garamond/latin-500.css'
 import '@fontsource/cormorant-garamond/latin-500-italic.css'
+import '@fontsource-variable/doto'
 import './ui/styles.css'
+import './loft/type.css'
 
 import { defaults } from './room/settings'
 const Inspector =
   import.meta.env.DEV && new URLSearchParams(location.search).has('inspect')
     ? lazy(() => import('./ui/Inspector'))
     : null
-class Boundary extends Component<{ children: ReactNode; fail: () => void }> {
-  state = { error: false }
-  static getDerivedStateFromError() {
-    return { error: true }
-  }
-  componentDidCatch() {
-    this.props.fail()
-  }
-  render() {
-    return this.state.error ? null : this.props.children
-  }
-}
 document.title = copy.title
+if (v2) document.documentElement.dataset.look = 'loft'
 const media = matchMedia('(prefers-reduced-motion: reduce)')
 function App() {
   const [route, setRoute] = useState(readRoute)
@@ -469,4 +462,14 @@ function App() {
     </main>
   )
 }
-createRoot(document.getElementById('root')!).render(<App />)
+function Root() {
+  const [reading, setReading] = useState(() => !!readRoute())
+  // Layout effect, so this listener runs before App's and the original room never starts loading.
+  useLayoutEffect(() => {
+    const change = () => setReading(!!readRoute())
+    window.addEventListener('hashchange', change)
+    return () => window.removeEventListener('hashchange', change)
+  }, [])
+  return v2 && !reading ? <Opening /> : <App />
+}
+createRoot(document.getElementById('root')!).render(<Root />)

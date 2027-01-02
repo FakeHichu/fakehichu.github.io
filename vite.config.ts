@@ -10,7 +10,10 @@ const escape = (value: string) =>
     .replaceAll('>', '&gt;')
 
 export default defineConfig(({ mode }) => {
-  const raw = loadEnv(mode, '.', 'VITE_').VITE_SITE_URL?.trim()
+  const env = loadEnv(mode, '.', 'VITE_')
+  const raw = env.VITE_SITE_URL?.trim()
+  const loft = env.VITE_LOFT === '1'
+  const preview = loft ? 'loft-preview.jpg' : 'social-preview.jpg'
   const url = raw ? new URL(raw.endsWith('/') ? raw : raw + '/') : undefined
   if (url && (!['https:', 'http:'].includes(url.protocol) || url.search || url.hash)) {
     throw Error('VITE_SITE_URL must be an HTTP(S) site root with no query or fragment.')
@@ -41,10 +44,10 @@ export default defineConfig(({ mode }) => {
               '<meta property="og:type" content="website">',
               `<meta property="og:title" content="${title}">`,
               `<meta property="og:description" content="${description}">`,
-              `<meta property="og:image" content="${url ? escape(new URL('social-preview.jpg', url).href) : './social-preview.jpg'}">`,
+              `<meta property="og:image" content="${url ? escape(new URL(preview, url).href) : './' + preview}">`,
               '<meta property="og:image:width" content="1200">',
               '<meta property="og:image:height" content="630">',
-              '<meta property="og:image:alt" content="Warm desk lamp in a bedroom overlooking a rainy night skyline">',
+              `<meta property="og:image:alt" content="${loft ? 'A warm two-storey loft at night with tall windows over a city' : 'Warm desk lamp in a bedroom overlooking a rainy night skyline'}">`,
               ...(url
                 ? [
                     `<link rel="canonical" href="${escape(url.href)}">`,
