@@ -293,8 +293,11 @@ async function fun(browser) {
   await shot(p, 'extra-cup-back')
   const [w, h] = [p.viewportSize().width, p.viewportSize().height]
   for (let x = 0.2; x < 0.5 && !(await button(p, 'Take a sip').count()); x += 0.04)
-    for (let y = 0.4; y < 0.85 && !(await button(p, 'Take a sip').count()); y += 0.07)
+    for (let y = 0.4; y < 0.85 && !(await button(p, 'Take a sip').count()); y += 0.07) {
       await p.mouse.click(w * x, h * y)
+      // A second click on a held cup drinks from it, so the page gets time to answer the first.
+      await p.waitForTimeout(150)
+    }
   for (const words of ['One sip left', 'All gone']) {
     await button(p, 'Take a sip').click()
     await p.getByText(words).waitFor()
